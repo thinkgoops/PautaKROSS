@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Control de puntajes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">CONTROL DE ACTIVIDAD</p>
+      <h1>Puntajes por estaciones</h1>
+    </div>
+    <button id="refreshBtn" class="button button-ghost" type="button">↻ Actualizar</button>
+  </header>
+
+  <main class="shell">
+    <div id="connection" class="connection" role="status">Conectando con la planilla…</div>
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-tab="leaderboard">🏆 Leaderboard</button>
+      <button class="tab" data-tab="station" data-station="1">Estación 1</button>
+      <button class="tab" data-tab="station" data-station="2">Estación 2</button>
+      <button class="tab" data-tab="station" data-station="3">Estación 3</button>
+      <button class="tab" data-tab="station" data-station="4">Estación 4</button>
+      <button class="tab" data-tab="station" data-station="5">Estación 5</button>
+      <button class="tab" data-tab="station" data-station="6">Estación 6</button>
+      <button class="tab" data-tab="names">Nombres</button>
+    </nav>
+
+    <section id="leaderboardView" class="view">
+      <div class="section-heading">
+        <div><p class="eyebrow">RESULTADOS GENERALES</p><h2>Tabla de posiciones</h2></div>
+        <span class="pill" id="teamCount">12 equipos</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Equipo</th><th>Est. 1</th><th>Est. 2</th><th>Est. 3</th><th>Est. 4</th><th>Est. 5</th><th>Est. 6</th><th>Total</th></tr></thead>
+          <tbody id="leaderboardBody"><tr><td colspan="9" class="empty">Cargando resultados…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="stationView" class="view hidden">
+      <div class="section-heading">
+        <div><p class="eyebrow">REGISTRO DE PUNTAJES</p><h2 id="stationTitle">Estación 1</h2></div>
+        <span class="pill">12 equipos</span>
+      </div>
+      <div id="stationList" class="team-grid"></div>
+    </section>
+
+    <section id="namesView" class="view hidden">
+      <div class="section-heading">
+        <div><p class="eyebrow">IDENTIDAD DE LOS EQUIPOS</p><h2>Nombres de fantasía</h2></div>
+      </div>
+      <div id="namesList" class="team-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
