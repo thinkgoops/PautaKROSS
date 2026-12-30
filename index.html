@@ -9,15 +9,11 @@
 </head>
 <body>
   <header class="topbar">
-    <div>
-      <p class="eyebrow">CONTROL DE ACTIVIDAD</p>
-      <h1>Puntajes por estaciones</h1>
-    </div>
+    <img class="brand-logo" src="kross_logo.svg" alt="KROSS">
     <button id="refreshBtn" class="button button-ghost" type="button">↻ Actualizar</button>
   </header>
 
   <main class="shell">
-    <div id="connection" class="connection" role="status">Conectando con la planilla…</div>
     <nav class="tabs" aria-label="Secciones">
       <button class="tab active" data-tab="leaderboard">🏆 Leaderboard</button>
       <button class="tab" data-tab="station" data-station="1">Estación 1</button>
@@ -56,6 +52,7 @@
       </div>
       <div id="namesList" class="team-grid"></div>
     </section>
+    <div id="connection" class="connection" role="status">Conectando con la planilla…</div>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
